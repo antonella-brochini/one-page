@@ -1,0 +1,259 @@
+/* Upcoming.module.css */
+
+.section {
+  padding: 70px 0;
+  text-align: center;
+}
+
+.sectionSubtitle {
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-weight: 700;
+  font-size: var(--fontSize-7, 12px);
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  text-transform: uppercase;
+  margin: 0 0 14px;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.15;
+  font-weight: 800;
+  color: var(--text-white, #fff);
+}
+
+.span {
+  color: var(--text-purple, #a78bfa);
+}
+
+.sectionText {
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 500px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  text-align: center;
+  margin-inline: auto;
+}
+
+
+.sectionSubtitle,
+.sectionTitle,
+.sectionText {
+  text-align: center;
+}
+
+/* LIST */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* fila: izquierda / centro / derecha */
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 22px;
+   overflow: visible;
+}
+
+.item:not(:last-child) {
+  margin-bottom: 90px;
+}
+
+/* TEAM CARD (como template upcoming-card) */
+.teamCard {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.teamCard::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 90%;
+  height: 80px;
+
+  background-image: var(--gradient-1);
+  opacity: 0.3;
+  border-radius: var(--radius-5);
+  z-index: -1;
+}
+.teamCard:hover::before {
+  opacity: 0.6;
+  transition: 0.3s;
+}
+.left::before {
+  right: 0;
+  clip-path: var(--clip-path-4);
+}
+
+.right::before {
+  left: 0;
+  clip-path: var(--clip-path-6);
+}
+
+.cardTitle {
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.left .cardTitle {
+  margin-right: 50px;
+  text-align: right;
+}
+
+.right .cardTitle {
+  margin-left: 50px;
+  text-align: left;
+}
+
+.cardMeta {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-image: var(--gradient-1);
+  width: max-content;
+  padding: 15px 20px;
+  font-size: var(--fontSize-7);
+  font-weight: var(--weight-semiBold);
+  text-transform: uppercase;
+  border-radius: var(--radius-3);
+}
+
+.left .cardMeta {
+  clip-path: var(--clip-path-5);
+    transform: translateX(-20%);
+}
+
+.right .cardMeta {
+  clip-path: var(--clip-path-7);
+    transform: translateX(-80%);
+}
+
+.cardBanner {
+  width: 50%;
+  height: auto;
+}
+
+.right .cardBanner {
+  order: 1;
+}
+
+/* CENTRO (hora + fecha + redes) */
+.timeBlock {
+  margin: 50px 0 30px;
+}
+
+.timeBlock :is(.time, .date) {
+  text-align: center;
+}
+
+.time {
+  color: var(--text-white);
+  font-size: var(--fontSize-1);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+.date {
+  font-size: var(--fontSize-7);
+  font-weight: var(--weight-semiBold);
+  margin: 5px 0;
+}
+
+.socialWrapper {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.socialLink {
+  color: var(--text-white);
+  font-size: 2.5rem;
+  transition: var(--transition-1);
+}
+
+.socialLink:hover,
+.socialLink:focus-visible {
+  color: var(--text-purple);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+ .right {
+    justify-content: space-between; /* separa texto y logo */
+  }
+
+  .left .cardTitle,
+  .right .cardTitle {
+    margin: 0;
+    text-align: center;
+  }
+
+  .teamCard {
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .right .cardBanner {
+    order: 0;
+  }
+
+  .timeBlock {
+    margin: 18px 0 10px;
+  }
+   /* la fila pasa a 1 columna */
+  .item {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    text-align: center;
+  }
+
+ .left .cardMeta {
+    left: auto;
+    right: 10px;
+    transform: none;
+  }
+
+  .right .cardMeta {
+    right: auto;
+    left: 10px;
+    transform: none;
+  }
+
+ 
+ 
+  .right .cardBanner {
+    order: 1; /* logo al final (derecha) */
+  }
+
+  .right .cardTitle {
+    text-align: left; /* titulo a la izquierda */
+   
+  }
+
+}
+
+
+/* ✅ Mobile pequeño */
+@media (max-width: 520px) {
+  .time {
+    font-size: 42px;
+  }
+
+  .socialLink {
+    font-size: 2.2rem;
+  }
+
+  .cardBanner {
+    width: 72px; /* en mobile el 30% puede ser raro; tamaño fijo queda mejor */
+  }
+}
