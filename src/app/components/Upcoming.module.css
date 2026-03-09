@@ -154,6 +154,7 @@
 
 .timeBlock :is(.time, .date) {
   text-align: center;
+    display: block;
 }
 
 .time {
@@ -228,9 +229,6 @@
     left: 10px;
     transform: none;
   }
-
- 
- 
   .right .cardBanner {
     order: 1; /* logo al final (derecha) */
   }
@@ -254,6 +252,6 @@
   }
 
   .cardBanner {
-    width: 72px; /* en mobile el 30% puede ser raro; tamaño fijo queda mejor */
+    width: 150px; 
   }
 }
